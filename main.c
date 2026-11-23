@@ -4,10 +4,11 @@
 #include <string.h>
 
 
+
+
 int main(){
 
-
-
+//verificar o primeiro trabalho.
 
 
 
