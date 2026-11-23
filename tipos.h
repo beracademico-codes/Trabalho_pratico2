@@ -54,10 +54,12 @@ typedef struct no_ocorrencia{
 
 typedef struct dados_gerais{
 
+    no_viatura_t *primeiro_no_viaturas
+    no_ocorrencia_t *primeiro_no_ocorrencias
     int qtd_ocorrencias
     int qtd_viaturas
 
-}
+}dados_gerais_t;
 
 
 #endif

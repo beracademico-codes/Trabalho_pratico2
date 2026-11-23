@@ -8,6 +8,8 @@
 
 int main(){
 
+    no_viatura_t
+    no_ocorrencia_t
 //verificar o primeiro trabalho.
 
 
