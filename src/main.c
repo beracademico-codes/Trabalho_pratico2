@@ -1,3 +1,10 @@
+//pendencias 
+//listas encadeadas amostragem
+//permanencia de dados em binario
+//funcoe de consultas e alteracao
+//exportacao de dados
+
+
 #include "../includes/tipos.h"
 #include "../includes/menus.h"
 #include "../includes/listas.h"
