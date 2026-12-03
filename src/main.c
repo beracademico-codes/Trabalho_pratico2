@@ -1,13 +1,16 @@
 //pendencias 
-//listas encadeadas amostragem
-//permanencia de dados em binario
+//permanencia de dados em binario (terminar arquivos.c)/adicionar o salvamento de qtd
 //funcoe de consultas e alteracao
-//exportacao de dados
+//uma das funcoes deve ser recursiva
+//exportacao de dados, amostragem em .CSV
+//chamar tudo no main
 
 
 #include "../includes/tipos.h"
 #include "../includes/menus.h"
 #include "../includes/listas.h"
+#include "../includes/relatorios.h"
+#include "../includes/utils.h"
 
 
 int main(){
@@ -32,11 +35,11 @@ int main(){
                     switch(sub_menu){
                         
                         case 1: //INCLUIR NOVA VIATURA(PELO FIM)
-                            
+                            colocar_no_lista_viaturas(&lista_viaturas, novo_no_viatura(nova_viatura(&lista_viaturas.qtd_viaturas)));
                         break;
 
                         case 2://LISTAR TODAS AS VIATURAS
-
+                            listar_viaturas(lista_viaturas.primeira);
                         break;
 
                         case 3://LISTAR VIATURAS ATIVAS
@@ -56,7 +59,6 @@ int main(){
                         break;
 
                     }
-
                 }while(sub_menu != 0);
             break; //FIM MENU VIATURAS 1
 
@@ -66,11 +68,11 @@ int main(){
                 switch(sub_menu){
                     
                     case 1: // INCLUIR NOVA OCORRENCIA(PELO FIM)
-                        
+                        colocar_no_lista_ocorrencias(&lista_ocorrencias, novo_no_ocorrencia(nova_ocorrencia(&lista_ocorrencias.qtd_ocorrencias)));
                     break;
 
                     case 2: // LISTAR TODAS AS OCORRENCIAS
-
+                        listar_ocorrencias(lista_ocorrencias.primeira);
                     break;
 
                     case 3: //LISTAR OCORRENCIAS ATENDIDAS

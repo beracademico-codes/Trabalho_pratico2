@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <ctype.h>
-#include "../include/utils.h"
+#include "../includes/utils.h"
 
 void formatar_maiusculo(char *str){
 

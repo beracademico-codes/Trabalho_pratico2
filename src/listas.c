@@ -1,4 +1,5 @@
 #include <stdlib.h>
+#include <stdio.h>
 
 #include "../includes/listas.h"
 #include "../includes/utils.h"
@@ -31,18 +32,18 @@ viatura_t nova_viatura(int *viaturas_totais){ // parametro controle_lista_viatur
 
     printf("Qual tipo de veiculo?\n");
     fgets(viatura.veiculo, T_STR, stdin);
-    formatar_maiusculo(*viatura -> veiculo);
-    formatar_remover_enter(*viatura -> veiculo);
+    formatar_maiusculo(viatura.veiculo);
+    formatar_remover_enter(viatura.veiculo);
 
     printf("Qual o modelo do veiculo?\n");
     fgets(viatura.modelo, T_STR, stdin);
-    formatar_maiusculo(*viatura -> modelo);
-    formatar_remover_enter(*viatura -> modelo);
+    formatar_maiusculo(viatura.modelo);
+    formatar_remover_enter(viatura.modelo);
 
     printf("Qual o fabricante do veiculo?\n");
-    fgets(viatrura.fabricante, T_STR, stdin);
-    formatar_maiusculo(*viatura -> fabricante);
-    formatar_remover_enter(*viatura -> fabricante);
+    fgets(viatura.fabricante, T_STR, stdin);
+    formatar_maiusculo(viatura.fabricante);
+    formatar_remover_enter(viatura.fabricante);
 
     printf("Qual o valor do veiculo?\n");
     scanf("%f", &viatura.valor);
@@ -57,11 +58,46 @@ viatura_t nova_viatura(int *viaturas_totais){ // parametro controle_lista_viatur
     return viatura;
     
 }
+
+ocorrencia_t nova_ocorrencia(int *ocorrencias_totais){
+    
+    ocorrencia_t ocorrencia;
+
+    *ocorrencias_totais = *ocorrencias_totais + 1;
+    ocorrencia.codigo = *ocorrencias_totais;
+    printf("\nO codigo da ocorrencia sera: %i\n", ocorrencia.codigo);
+    
+    printf("Qual o tipo da ocorrencia?(ex. furto,assassinato...)\n");
+    fgets(ocorrencia.tipo, T_STR, stdin);
+    formatar_maiusculo(ocorrencia.tipo);
+    formatar_remover_enter(ocorrencia.tipo);
+
+    printf("O status sera definido como pendente\n");
+    ocorrencia.status = 0;
+
+    printf("Quem e o declarante da ocorrencia?\n");
+    fgets(ocorrencia.declarante, T_STR, stdin);
+    formatar_maiusculo(ocorrencia.declarante);
+    formatar_remover_enter(ocorrencia.declarante);
+
+    printf("Qual a data do registro?\n");
+    scanf("%i/%i/%i", &ocorrencia.data_registro.dia, &ocorrencia.data_registro.mes, &ocorrencia.data_registro.ano);
+    getchar();
+
+    printf("Viatura responsavel por enquanto sera indefinida.\n");
+    ocorrencia.codigo_viatura_responsavel = 0;
+
+    printf("ocorrencia salva!\n");
+
+    return ocorrencia;
+
+}
+
 no_viatura_t *novo_no_viatura(viatura_t viatura){
 
     no_viatura_t * no_viatura = NULL;
     
-    no_viatura = malloc(sizeof(no_viatura));
+    no_viatura = malloc(sizeof(no_viatura_t));
 
     no_viatura -> viatura = viatura;
     no_viatura -> prox = NULL;
@@ -71,6 +107,22 @@ no_viatura_t *novo_no_viatura(viatura_t viatura){
     return no_viatura;
 
 }
+
+no_ocorrencia_t *novo_no_ocorrencia(ocorrencia_t ocorrencia){
+
+    no_ocorrencia_t * no_ocorrencia = NULL;
+    
+    no_ocorrencia = malloc(sizeof(no_ocorrencia_t));
+
+    no_ocorrencia -> ocorrencia = ocorrencia;
+    no_ocorrencia -> prox = NULL;
+
+    printf("ocorrencia pronta para lista de dados!\n");
+
+    return no_ocorrencia;
+
+}
+
 void colocar_no_lista_viaturas(controle_lista_viaturas_t *controle_viaturas, no_viatura_t *no_viatura){
 
     if(!controle_viaturas->primeira && !controle_viaturas->ultima ){
@@ -82,52 +134,10 @@ void colocar_no_lista_viaturas(controle_lista_viaturas_t *controle_viaturas, no_
         controle_viaturas->ultima = no_viatura;
     }
 
-    printf("lista atualizada com nova viatura.\n")
+    printf("lista atualizada com nova viatura.\n");
 
 }
 
-ocorrencia_t nova_ocorrencia(controle_lista_ocorrencias_t *ocorrencias_totais){
-    
-    ocorrencia_t ocorrencia;
-
-    *ocorrencias_totais = *ocorrencias_totais + 1;
-    ocorrencia.codigo = *ocorrencias_totais;
-    printf("O codigo da ocorrencia sera: %i", ocorrencia.codigo);
-    
-    printf("Qual o tipo da ocorrencia?(ex. furto,assassinato...)\n");
-    fgets(ocorrencia.tipo, T_STR, stdin);
-
-    printf("O status sera definido como pendente\n");
-    ocorrencia.status = 0;
-
-    printf("Quem e o declarante da ocorrencia?\n");
-    fgets(ocorrencia.declarante, T_STR, stdin);
-
-    printf("Qual a data do registro?\n");
-    scanf("%i/%i/%i", &ocorrencia.data_registro.dia, &ocorrencia.data_registro.mes, &ocorrencia.data_registro.ano);
-    getchar();
-
-    printf("ocorrencia salva!\n");
-
-    return ocorrencia;
-
-}
-
-no_ocorrencia_t *novo_no_ocorrencia(ocorrencia_t ocorrencia){
-
-    no_ocorrencia_t * no_ocorrencia = NULL;
-    
-    no_ocorrencia = malloc(sizeof(no_ocorrencia));
-
-    no_ocorrencia -> ocorrencia = ocorrencia;
-    no_ocorrencia -> prox = NULL;
-
-    printf("ocorrencia pronta para lista de dados!\n");
-
-    return no_ocorrencia;
-
-
-}
 void colocar_no_lista_ocorrencias(controle_lista_ocorrencias_t *controle_ocorrencias, no_ocorrencia_t *no_ocorrencia){
 
     if(!controle_ocorrencias->primeira && !controle_ocorrencias->ultima ){

@@ -83,8 +83,7 @@ int menu_exportacao_de_dados(){
 
     printf("\nEXPORTACAO DE DADOS:\n");
     printf("1.Exportar para .txt\n");
-    printf("2.Exportar para .csv\n");
-    printf("3.Exportar para .html\n");
+    printf("2.Exportar para .html\n");
     printf("0.Retornar\n");
 
     scanf("%i", &selecao);
