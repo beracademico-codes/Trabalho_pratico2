@@ -4,17 +4,17 @@
 #include <stdio.h>
 #include "tipos.h"
 
-int mostrar_dado(); // usa um valor numerico para definir qual o tipo de amostragem (tela ou arquivo CSV)
+FILE * selecionar_amostragem_de_dado_viatura(); // usa um ponteiro para definir qual o tipo de amostragem (tela ou arquivo CSV)
+FILE * selecionar_amostragem_de_dado_ocorrencia();// so muda o nome do arquivo que salva
+void teste_file_open(FILE * fp);
 
 //Amostragem de dados de viaturas
-void mostrar_dado_viatura_tela(viatura_t viatura);
-void mostrar_dado_viatura_csv(viatura_t viatura, FILE *fp);
-void listar_viaturas(no_viatura_t * lista);
+void mostrar_dado_viatura(FILE * fp, viatura_t viatura);
+void listar_viaturas(FILE * fp, no_viatura_t * lista);
 
 //Amostragem de dados de ocorrencias
-void mostrar_dado_ocorrencia_tela(ocorrencia_t ocorrencia);
-void mostrar_dado_ocorrencia_csv(ocorrencia_t ocorrencia, FILE *fp);
-void listar_ocorrencias(no_ocorrencia_t * lista);
+void mostrar_dado_ocorrencia(FILE * fp, ocorrencia_t ocorrencia);
+void listar_ocorrencias(FILE * fp, no_ocorrencia_t * lista);
 
 
 #endif

@@ -1,10 +1,9 @@
-//pendencias 
+//pendencias:
 //permanencia de dados em binario (terminar arquivos.c)/adicionar o salvamento de qtd
 //funcoe de consultas e alteracao
 //uma das funcoes deve ser recursiva
-//exportacao de dados, amostragem em .CSV
+//exportacao de dados
 //chamar tudo no main
-
 
 #include "../includes/tipos.h"
 #include "../includes/menus.h"
@@ -12,10 +11,9 @@
 #include "../includes/relatorios.h"
 #include "../includes/utils.h"
 
-
 int main(){
 
-    int menu, sub_menu; 
+    int menu, sub_menu;
 
     controle_lista_viaturas_t lista_viaturas;
     controle_lista_ocorrencias_t lista_ocorrencias;
@@ -39,7 +37,7 @@ int main(){
                         break;
 
                         case 2://LISTAR TODAS AS VIATURAS
-                            listar_viaturas(lista_viaturas.primeira);
+                            listar_viaturas(selecionar_amostragem_de_dado_viatura(),lista_viaturas.primeira);
                         break;
 
                         case 3://LISTAR VIATURAS ATIVAS
@@ -72,7 +70,7 @@ int main(){
                     break;
 
                     case 2: // LISTAR TODAS AS OCORRENCIAS
-                        listar_ocorrencias(lista_ocorrencias.primeira);
+                        listar_ocorrencias(selecionar_amostragem_de_dado_ocorrencia(),lista_ocorrencias.primeira);
                     break;
 
                     case 3: //LISTAR OCORRENCIAS ATENDIDAS
